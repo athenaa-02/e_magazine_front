@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>e_magazine</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <h2>Articles</h2>
+    <button id="get-btn" onclick="getArticle()">get Articles</button>
+    <form id="form" onsubmit="addArticle(event, this )">
+      <input type="text" id="article" /><button type="submit">
+        send Articles
+      </button>
+    </form>
+
+    <form id="reg_form" onsubmit="addUser(event, this)">
+      <input type="text" id="name" name="name" />
+      <input type="email" id="email" name="'email" />
+      <input type="file" id="avatar" , accept="image" name="avatar" />
+      <input type="password" id="password" name="password" />
+      <button type="submit">Add User</button>
+    </form>
+    <button onclick="getAllUsers()">get users</button>
+    <button onclick="deleteUser()">delete user</button>
+
+    <form id="login_form" onsubmit="login(event, this)">
+      <input type="email" id="login_email" name="email" />
+      <input type="password" id="login_password" name="password" />
+      <button type="submit">login</button>
+    </form>
+  </body>
+</html>
