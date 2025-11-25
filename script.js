@@ -1,7 +1,7 @@
 const instance = axios.create({
   baseURL: "http://localhost:4444" + "/api/",
   headers: {
-    "Conten-Type": "application/json",
+    "Content-Type": "application/json",
     Accept: "application/json",
   },
 });
@@ -14,12 +14,14 @@ const getArticle = async () => {
   } catch (error) {}
 };
 const addArticle = async (event, form) => {
-  // preventDefault for prevent refreshing all the time
+  id = "69248758b0b3354a62cc7a4f";
   event.preventDefault();
   console.log(form.article.value);
   try {
     const response = await instance.post("/articles", {
-      article: form.article.value,
+      title: form.title.value,
+      text: form.text.value,
+      userId: id,
     });
     console.log(response);
     // getArticles();

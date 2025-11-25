@@ -4,32 +4,139 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>e_magazine</title>
+
     <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
     <script src="./script.js" defer></script>
+
+    <style>
+      body {
+        margin: 0;
+        background: #f2f4f8;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      h2 {
+        text-align: center;
+        margin-top: 30px;
+        color: #333;
+      }
+
+      .container {
+        max-width: 650px;
+        margin: 30px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 25px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="file"] {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+      }
+
+      button {
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background-color: #4a73ff;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.15s ease-in-out;
+      }
+
+      button:hover {
+        background-color: #2f57e5;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      .btn-row button {
+        flex: 1;
+      }
+    </style>
   </head>
+
   <body>
-    <h2>Articles</h2>
-    <button id="get-btn" onclick="getArticle()">get Articles</button>
-    <form id="form" onsubmit="addArticle(event, this )">
-      <input type="text" id="article" /><button type="submit">
-        send Articles
-      </button>
-    </form>
+    <h2>e_magazine</h2>
 
-    <form id="reg_form" onsubmit="addUser(event, this)">
-      <input type="text" id="name" name="name" />
-      <input type="email" id="email" name="'email" />
-      <input type="file" id="avatar" , accept="image" name="avatar" />
-      <input type="password" id="password" name="password" />
-      <button type="submit">Add User</button>
-    </form>
-    <button onclick="getAllUsers()">get users</button>
-    <button onclick="deleteUser()">delete user</button>
+    <div class="container">
 
-    <form id="login_form" onsubmit="login(event, this)">
-      <input type="email" id="login_email" name="email" />
-      <input type="password" id="login_password" name="password" />
-      <button type="submit">login</button>
-    </form>
+      <!-- Add User Form -->
+      <form id="reg_form" onsubmit="addUser(event, this)">
+        <h3>Add User</h3>
+        <input type="text" id="name" name="name" placeholder="Name" />
+        <input type="email" id="email" name="email" placeholder="Email" />
+        <input type="file" id="avatar" accept="image/*" name="avatar" />
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Password"
+        />
+        <button type="submit">Add User</button>
+      </form>
+
+      <!-- User actions -->
+      <div class="btn-row">
+        <button onclick="getAllUsers()">Get Users</button>
+        <button onclick="deleteUser()">Delete User</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login_form" onsubmit="login(event, this)">
+        <h3>Login</h3>
+        <input
+          type="email"
+          id="login_email"
+          name="email"
+          placeholder="Email"
+        />
+        <input
+          type="password"
+          id="login_password"
+          name="password"
+          placeholder="Password"
+        />
+        <button type="submit">Login</button>
+      </form>
+
+      <!-- Add Article -->
+      <form id="article_form" onsubmit="addArticle(event, this)">
+        <h3>Create Article</h3>
+        <input
+          id="title"
+          name="title"
+          placeholder="Article Title"
+        />
+        <input
+          id="article"
+          name="text"
+          type="text"
+          placeholder="Article Content"
+        />
+        <button type="submit">Create Article</button>
+      </form>
+
+      <button id="get-btn" onclick="getArticle()">Get Articles</button>
+
+    </div>
   </body>
 </html>
